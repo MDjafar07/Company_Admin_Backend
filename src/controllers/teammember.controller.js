@@ -75,10 +75,8 @@ export async function getTeamMembersController(req, res) {
 
 export async function getAllTeamMembersController(req, res) {
   try {
-    const companyId = req.user.company_id;
-
-    const members = await getAllTeamMembers(companyId);
-
+    const companyId = req.user.company_id;    
+    const members = await getAllTeamMembers(companyId);   
     if (!members || members.length === 0) {
       console.log(`No team members found for company_id: ${companyId}`);
       return res.status(200).json({
@@ -87,7 +85,6 @@ export async function getAllTeamMembersController(req, res) {
       });
     }
 
-    console.log(`Fetched ${members.length} team members for company_id: ${companyId}`);
     res.status(200).json({
       message: "Team members fetched successfully",
       team_members: members
@@ -128,7 +125,7 @@ export async function deleteTeamMemberController(req, res) {
     }
 
     // Delete the member
-    await deleteTeamMember(team_id, user_id);
+    await deleteTeam(team_id, user_id);
 
     res.status(200).json({ message: "Team member removed successfully" });
   } catch (error) {
@@ -136,5 +133,3 @@ export async function deleteTeamMemberController(req, res) {
     res.status(500).json({ message: "Internal server error" });
   }
 }
-
-

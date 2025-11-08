@@ -82,7 +82,8 @@ export async function getLeadByIdController(req, res) {
 // Get all leads
 export async function getAllLeadsController(req, res) {
   try {
-    const leads = await getAllLeads(req.user.company_id);
+    const companyId = req.user.company_id;
+    const leads = await getAllLeads(companyId);
     res.json({ leads });
   } catch (error) {
     console.error(error);

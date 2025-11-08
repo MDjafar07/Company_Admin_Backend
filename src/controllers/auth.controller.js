@@ -3,9 +3,6 @@ import pool from "../config/db.js";
 import jwt from "jsonwebtoken";
 import { findUserByEmail} from "../models/user.model.js";
 
-
-
-
 export async function login(req, res) {
   try {
     const { email, password } = req.body;
@@ -76,9 +73,6 @@ export async function logout(req,res) {
         return res.status(500).json({error:err.message});
     }
 }
-
-
-
 
 
 

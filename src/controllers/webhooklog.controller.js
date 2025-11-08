@@ -9,7 +9,11 @@ import { getTeamById } from "../models/team.model.js";
 export async function getAllWebhookLogsController(req, res) {
   try {
     const companyId = req.user.company_id;
+    console.log(companyId);
+    
     const logs = await getAllWebhookLogs(companyId);
+    console.log(logs);
+    
     res.json({ logs });
   } catch (error) {
     console.error(error);

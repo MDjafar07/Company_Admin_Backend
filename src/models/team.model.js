@@ -55,7 +55,7 @@ export async function getTeamMembers(teamId) {
 export async function getAllTeams() {
   const { rows } = await pool.query(
     `
-   SELECT * FROM auths.teams RETURNING * 
+   SELECT * FROM auths.teams
     `,
   );
   return rows;

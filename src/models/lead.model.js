@@ -32,10 +32,10 @@ export async function getLeadById(id) {
 }
 
 // Get all leads
-export async function getAllLeads(company_id) {
+export async function getAllLeads(companyId) {
   const { rows } = await pool.query(
     `SELECT * FROM crm.leads WHERE company_id = $1 ORDER BY created_at DESC`,
-    [company_id]
+    [companyId]
   );
   return rows;
 }

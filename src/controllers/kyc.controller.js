@@ -22,8 +22,8 @@ export async function submitKyc(req, res) {
       return res.status(400).json({ success: false, message: "Documents are required" });
     }
 
-    // Map uploaded files to file names only (no full path)
-    kycData.documents = req.files.map(file => file.originalname);
+    // Documents are now Cloudinary URLs
+    kycData.documents = req.files;
 
     // Validate required fields
     const requiredFields = [
